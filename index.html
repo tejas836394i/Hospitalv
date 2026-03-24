@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City General Hospital - Quality Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- For icons -->
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.6; 
+            color: #333; 
+            background-color: #f4f7fa; 
+        }
+        header { 
+            background: linear-gradient(135deg, #007bff, #0056b3); 
+            color: white; 
+            padding: 2rem 1rem; 
+            text-align: center; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        header h1 { margin: 0; font-size: 2.5rem; }
+        header p { font-size: 1.2rem; margin-top: 0.5rem; }
+        nav { 
+            background-color: #0056b3; 
+            padding: 0.5rem; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        nav ul { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+        }
+        nav li { margin: 0 1rem; }
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            padding: 0.5rem 1rem; 
+            border-radius: 5px; 
+            transition: background-color 0.3s; 
+            display: flex; 
+            align-items: center; 
+        }
+        nav a i { margin-right: 0.5rem; }
+        nav a:hover { background-color: #004085; }
+        .hero { 
+            background-image: url('https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); /* Hospital exterior */
+            background-size: cover; 
+            background-position: center; 
+            height: 400px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7); 
+            position: relative; 
+        }
+        .hero::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; left: 0; right: 0; bottom: 0; 
+            background: rgba(0,123,255,0.5); 
+        }
+        .hero div { position: relative; z-index: 1; text-align: center; }
+        .hero h2 { font-size: 2rem; margin: 0; }
+        .hero p { font-size: 1.1rem; margin: 1rem 0; }
+        .hero a { 
+            background-color: #28a745; 
+            color: white; 
+            padding: 0.75rem 1.5rem; 
+            text-decoration: none; 
+            border-radius: 25px; 
+            font-weight: bold; 
+            transition: background-color 0.3s, transform 0.3s; 
+        }
+        .hero a:hover { background-color: #218838; transform: scale(1.05); }
+        section { 
+            padding: 3rem 1rem; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        section h2 { 
+            text-align: center; 
+            color: #007bff; 
+            margin-bottom: 2rem; 
+            font-size: 2rem; 
+        }
+        .services { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: space-around; 
+            gap: 1rem; 
+        }
+        .service { 
+            background-color: white; 
+            padding: 1.5rem; 
+            margin: 1rem; 
+            width: calc(33% - 2rem); 
+            min-width: 250px; 
+            text-align: center; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            transition: transform 0.3s, box-shadow 0.3s; 
+        }
+        .service:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.2); }
+        .service img { 
+            width: 100%; 
+            height: 150px; 
+            object-fit: cover; 
+            border-radius: 10px 10px 0 0; 
+        }
+        .service h3 { color: #007bff; margin-top: 1rem; }
+        .service i { font-size: 2rem; color: #007bff; margin-bottom: 0.5rem; }
+        .about { 
+            background-color: white; 
+            border-radius: 10px; 
+            padding: 2rem; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            display: flex; 
+            flex-wrap: wrap; 
+            align-items: center; 
+        }
+        .about img { 
+            width: 100%; 
+            max-width: 400px; 
+            height: auto; 
+            border-radius: 10px; 
+            margin-right: 1rem; 
+        }
+        .about div { flex: 1; }
+        .contact { 
+            background-color: #e9ecef; 
+            border-radius: 10px; 
+            padding: 2rem; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        .contact form { max-width: 600px; margin: 0 auto; }
+        .contact label { display: block; margin-top: 1rem; font-weight: bold; }
+        .contact input, .contact textarea { 
+            width: 100%; 
+            padding: 0.75rem; 
+            margin-top: 0.5rem; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            font-size: 1rem; 
+            transition: border-color 0.3s; 
+        }
+        .contact input:focus, .contact textarea:focus { border-color: #007bff; outline: none; }
+        .contact button { 
+            background-color: #007bff; 
+            color: white; 
+            padding: 0.75rem 1.5rem; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 1rem; 
+            cursor: pointer; 
+            margin-top: 1rem; 
+            transition: background-color 0.3s, transform 0.3s; 
+        }
+        .contact button:hover { background-color: #0056b3; transform: scale(1.05); }
+        footer { 
+            background: linear-gradient(135deg, #343a40, #495057); 
+            color: white; 
+            text-align: center; 
+            padding: 1.5rem; 
+            margin-top: 2rem; 
+        }
+        @media (max-width: 768px) { 
+            .services { flex-direction: column; align-items: center; } 
+            .service { width: 100%; max-width: 400px; } 
+            .about { flex-direction: column; } 
+            .about img { margin: 0 0 1rem 0; } 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-hospital"></i> City General Hospital</h1>
+        <p>Compassionate Care, Advanced Medicine, Trusted Since 1950</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#services"><i class="fas fa-stethoscope"></i> Services</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+    
+    <section id="home" class="hero">
+        <div>
+            <h2>Your Health, Our Priority</h2>
+            <p>Experience world-class healthcare with our expert team. Book an appointment today and take the first step towards better health.</p>
+            <a href="#contact"><i class="fas fa-calendar-check"></i> Get Started</a>
+        </div>
+    </section>
+    
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services">
+            <div class="service">
+                <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Emergency Care">
+                <i class="fas fa-ambulance"></i>
+                <h3>Emergency Care</h3>
+                <p>24/7 emergency services with state-of-the-art facilities for urgent medical needs, including trauma care and critical interventions.</p>
+            </div>
+            <div class="service">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Outpatient Clinics">
+                <i class="fas fa-user-md"></i>
+                <h3>Outpatient Clinics</h3>
+                <p>Specialized clinics for cardiology, oncology, pediatrics, and more, offering convenient appointments without hospitalization.</p>
+            </div>
+            <div class="service">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Surgery">
+                <i class="fas fa-procedures"></i>
+                <h3>Surgery</h3>
+                <p>Advanced surgical procedures using minimally invasive techniques, robotic surgery, and expert surgeons for optimal outcomes.</p>
+            </div>
+            <div class="service">
+                <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Maternity">
+                <i class="fas fa-baby"></i>
+                <h3>Maternity & Newborn Care</h3>
+                <p>Comprehensive maternity services, from prenatal care to delivery, with dedicated nurseries and family support programs.</p>
+            </div>
+            <div class="service">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Diagnostics">
+                <i class="fas fa-x-ray"></i>
+                <h3>Diagnostics & Imaging</h3>
+                <p>Cutting-edge MRI, CT scans, X-rays, and lab services for accurate diagnosis and personalized treatment plans.</p>
+            </div>
+            <div class="service">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Rehabilitation">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Rehabilitation</h3>
+                <p>Physical therapy, occupational therapy, and rehabilitation programs to help patients recover and regain independence.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about" class="about">
+        <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Hospital Team">
+        <div>
+            <h2>About City General Hospital</h2>
+            <p>Founded in 1950, City General Hospital has been a cornerstone of healthcare in our community for over 70 years. We are committed to providing high-quality, patient-centered care with a focus on compassion, innovation, and excellence. Our 500-bed facility is equipped with the latest technology, and our team of over 1,000 dedicated professionals—including board-certified physicians, skilled nurses, and support staff—works tirelessly to ensure the best outcomes for our patients.</p>
+            <p>We offer a wide range of services, from routine check-ups to complex surgeries, and prioritize preventive care to keep our community healthy. Accredited by the Joint Commission, we adhere to the highest standards of safety and quality. Our hospital is located in the heart of the city, making it easily accessible for residents and visitors alike.</p>
+            <p>At City General, we believe in holistic care that addresses not just physical health but also emotional and mental well-being. Join thousands of satisfied patients who trust us with their health.</p>
+            <p><strong>Location:</strong> 123 Healthcare Ave, Cityville, State 12345</p>
+            <p><strong>Awards & Recognitions:</strong> Top Hospital in the Region (2022), Excellence in Patient Care Award.</p>
+        </div>
+    </section>
+    
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <p><i class="fas fa-phone"></i> Phone: (123) 456-7890 | <i class="fas fa-envelope"></i> Email: info@citygeneralhospital.com | <i class="fas fa-map-marker-alt"></i> Address: 123 Healthcare Ave, Cityville, State 12345</p>
+        <p><i class="fas fa-clock"></i> Hours: Mon-Fri 8AM-8PM, Sat-Sun 9AM-5PM</p>
+        <form action="#" method="post">
+            <label for="name"><i class="fas fa-user"></i> Full Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="phone"><i class="fas fa-phone"></i> Phone:</label>
+            <input type="tel" id="phone" name="phone">
+            
+            <label for="message"><i class="fas fa-comment"></i> Message:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            
+            <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+    </section>
+    
+    <footer>
+        <p>&copy; 2023 City General Hospital. All rights reserved. | <a href="#" style="color: white;">Privacy Policy</a> | <a href="#" style="color: white;">Terms of Service</a></p>
+    </footer>
+</body>
+</html>
